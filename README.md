@@ -77,3 +77,7 @@ Base URL: `/api/todos`
 |204|Todo deleted (no content)|
 |400|Invalid input (missing title)|
 |404|Todo not found|
+
+## Testing
+
+Tested with Postman Extension in VS code.
