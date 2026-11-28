@@ -81,3 +81,13 @@ Base URL: `/api/todos`
 ## Testing
 
 Tested with Postman Extension in VS code.
+
+## Current status
+
+- [x] Express server setup
+- [x] cors and json middleware
+- [x] CRUD routes with in-memory storage
+- [x] IInput validation and error responses
+- [x] Tested with Postman
+- [ ] MongoDB Atlas connection
+- [ ] Mongoose model and persistent storage  
