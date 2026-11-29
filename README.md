@@ -90,4 +90,11 @@ Tested with Postman Extension in VS code.
 - [x] IInput validation and error responses
 - [x] Tested with Postman
 - [ ] MongoDB Atlas connection
-- [ ] Mongoose model and persistent storage  
+- [ ] Mongoose model and persistent storage
+
+## MongoDB Atlas Connection
+
+Todos are stored in MongoDB Atlas using Mongoose.
+
+### Setup
+
