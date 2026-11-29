@@ -103,3 +103,13 @@ Todos are stored in MongoDB Atlas using Mongoose.
 3. In **Network Access**, add your current IP  address.
 4. In **Connect → Drivers**, copy the connection string and add it to `.env` as `MONGO_URI`, with `/todo` after `.net`.
 
+### Database Structure
+
+```
+Cluster
+└── todo (database)
+    └── todos (collection)
+```
+The database name comes from `MONGO_URI`. The collection name is set in `models/Todo.ts`. Both are created automatically when the first todo is saved.
+
+### Todo Schema
