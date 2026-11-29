@@ -113,3 +113,10 @@ Cluster
 The database name comes from `MONGO_URI`. The collection name is set in `models/Todo.ts`. Both are created automatically when the first todo is saved.
 
 ### Todo Schema
+
+|Field|Type|Notes|
+|-----|----|-----|
+|`title`|String|Required, trimmed|
+|`done`|Boolean|Defaults to `false`|
+
+MongoDB's `_id` is returend to the client as `id`.
