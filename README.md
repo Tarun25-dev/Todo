@@ -98,3 +98,8 @@ Todos are stored in MongoDB Atlas using Mongoose.
 
 ### Setup
 
+1. Use an existing Atlas clusrer, or create a free M0 cluster.
+2. In **Database Access**, create a database user. A dedicated user with `readwrite` access only to the `Todo` database keeps this app seperate from other projects on the same cluster.
+3. In **Network Access**, add your current IP  address.
+4. In **Connect → Drivers**, copy the connection string and add it to `.env` as `MONGO_URI`, with `/todo` after `.net`.
+
