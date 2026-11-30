@@ -125,4 +125,21 @@ MongoDB's `_id` is returend to the client as `id`.
 
 `index.ts` loads `.env`, connects with `mongoose.connect(process.env.MONGO_URI)`, and logs `MongoDB connected`.
 
+### Verify the Connection
+
+1. Run `npm run dev` and look for `MongoDB connected`.
+2. Create a todo with `POST /api/todos`.
+3. In Atlas, open **Browse Collections → todo → todos** to see the document.
+4. Restart the server and call `GET /api/todos`. The todo is still there.
+
+### Troubleshooting
+
+| Error | Fix |
+|-------|-----|
+| `bad auth` | Check the username and password in `.env` |
+| `querySrv ECONNREFUSED` | DNS issue. Add `dns.setServers(["8.8.8.8", "1.1.1.1"])` (with `import dns from "node:dns"`) at the top of `index.ts` |
+| Server selection timeout | Add your IP in Atlas **Network Access** |
+| Data appears in `test` database | Add `/todo` after `.net` in `MONGO_URI` |
+
+
 
