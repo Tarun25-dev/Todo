@@ -120,3 +120,9 @@ The database name comes from `MONGO_URI`. The collection name is set in `models/
 |`done`|Boolean|Defaults to `false`|
 
 MongoDB's `_id` is returend to the client as `id`.
+
+### How to Connection Works
+
+`index.ts` loads `.env`, connects with `mongoose.connect(process.env.MONGO_URI)`, and logs `MongoDB connected`.
+
+
