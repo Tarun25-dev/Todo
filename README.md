@@ -141,5 +141,13 @@ MongoDB's `_id` is returend to the client as `id`.
 | Server selection timeout | Add your IP in Atlas **Network Access** |
 | Data appears in `test` database | Add `/todo` after `.net` in `MONGO_URI` |
 
+## Current Status
+
+- [x] Express server setup
+- [x] CORS and JSON middleware
+- [x] CRUD routes with input validation
+- [x] MongoDB Atlas connection
+- [x] Mongoose model and persistent storage
+- [x] Tested with Postman
 
 
