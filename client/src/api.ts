@@ -16,7 +16,7 @@ export async function createTodo(title: string): Promise<Todo>{
         headers: {
             "Content-Type": "application/json"
         },
-        body: JSON.stringify({title});
+        body: JSON.stringify({title})
     });
     if(!res.ok) throw new Error("Failed to create todo");
     return res.json(); //Reads the response body and converts the JSON text into a JavaScript array.
