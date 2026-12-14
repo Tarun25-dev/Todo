@@ -153,3 +153,15 @@ MongoDB's `_id` is returend to the client as `id`.
 
 # Todo App - Frontend
 
+A simple todo UI built with React, Typescript, Vite, Tailwind CSS. It talks to the Express + MongoDB backend through a smallAPI layer.
+
+## Tech Stack
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+
+## Project Structure
+
+
