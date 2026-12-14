@@ -164,4 +164,16 @@ A simple todo UI built with React, Typescript, Vite, Tailwind CSS. It talks to t
 
 ## Project Structure
 
+```
+client/
+├── src/
+|   ├── api.ts      # Backend API calls (fetch)
+|   ├── App.tsx     # Main component: state, handlers, UI
+|   ├── types.ts    # Todo type
+|   ├── main.tsx    # App entry point
+|   ├── index.css   # Tailwind import
+├── index.html
+├── vite.config.ts
+├── package.json
+```
 
