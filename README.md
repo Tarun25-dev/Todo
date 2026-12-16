@@ -198,3 +198,11 @@ npm run dev
 ```
 
 The app runs at `http://localhost:5173`.
+
+## Features
+
+- View all todos
+- Add a new todo
+- Mark a todo as done or not done
+- Delete a todo
+- Error message shown when a request fails
