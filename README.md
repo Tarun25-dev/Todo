@@ -206,3 +206,11 @@ The app runs at `http://localhost:5173`.
 - Mark a todo as done or not done
 - Delete a todo
 - Error message shown when a request fails
+
+## How It Works
+
+| File | Role |
+|------|------|
+| `types.ts` | Defines the `Todo` shape: `id`, `title`, `done` |
+| `api.ts` | One function per backend call: `getTodos`, `createTodo`, `toggleTodo`, `deleteTodo` |
+| `App.tsx` | Holds state (`todos`, `title`, `error`), loads todos on page load, and updates the list after each successful API call |
