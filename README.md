@@ -177,3 +177,24 @@ client/
 ├── package.json
 ```
 
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18 or later
+- The backend running at `http://localhost:5000`
+
+### Installation
+
+```bash
+cd client
+npm install
+```
+
+### Run in Development
+
+```bash
+npm run dev
+```
+
+The app runs at `http://localhost:5173`.
