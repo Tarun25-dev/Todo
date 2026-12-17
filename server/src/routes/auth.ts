@@ -2,8 +2,16 @@ import { Router } from "express";
 import bcrypt from "bcryptjs";
 import Jwt  from "jsonwebtoken";
 import User from "../models/User.js";
+import auth from "../middleware/auth.js";
 
-const router = Router()
+const router = Router();
+
+const cookieOptions = {
+    httpOnly: true, // Javascript cant read it
+    sameSite: "lax" as const, // blocks cross-site sending
+    secure: process.env.NODE_ENV === "production", // HTTPS only  in production
+    maxAge: 24 * 60 * 60 * 1000, // 1 day same as the token
+};
 
 // POST /api/auth/register
 router.post("/register", async (req, res) => {
@@ -50,7 +58,26 @@ router.post("/login", async (req,res) => {
         { expiresIn: "1d"}
     );
     
-    res.json({ token });
+    res.cookie("token", token, cookieOptions);
+    res.json({ id: user._id.toString(), email: user.email });
 });
+
+// POST /api/auth/logout
+router.post("/logout", (_req, res) => {
+    res.clearCookie("token", { ...cookieOptions, maxAge: undefined });
+    res.json({ message: "Logged out" });
+});
+
+// GET /api/auth/me (tells the frontend if the user is still logged in)
+router.get("/me", auth, async (_req, res) => {
+    const user = await User.findById(res.locals.userId);
+    if(!user){
+        res.status(401).json({ message: "User not found" });
+        return;
+    }
+    res.json({ id: user._id.toString(), email: user.email });
+});
+
+
 
 export default router;
