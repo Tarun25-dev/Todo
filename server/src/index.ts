@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
+import authRoutes from "./routes/auth.js";
 import todoRoutes from "./routes/todos.js";
 import dns from "node:dns";
 
@@ -17,6 +18,7 @@ app.use(cors({origin: "http://localhost:5173"}));
 // If the backend doesn't permit it, the browser blocks the frontend from accessing the response.
 
 app.use(express.json());
+app.use("/api/auth", authRoutes);
 app.use("/api/todos", todoRoutes);
 
 async function start(){
