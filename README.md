@@ -214,3 +214,13 @@ The app runs at `http://localhost:5173`.
 | `types.ts` | Defines the `Todo` shape: `id`, `title`, `done` |
 | `api.ts` | One function per backend call: `getTodos`, `createTodo`, `toggleTodo`, `deleteTodo` |
 | `App.tsx` | Holds state (`todos`, `title`, `error`), loads todos on page load, and updates the list after each successful API call |
+
+## API Connection
+
+`api.ts` uses this base URL:
+
+```ts
+const API_URL = "http://localhost:5000/api/todos";
+```
+
+The backend allows requests from `http://localhost:5173` through CORS.
