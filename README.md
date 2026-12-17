@@ -224,3 +224,19 @@ const API_URL = "http://localhost:5000/api/todos";
 ```
 
 The backend allows requests from `http://localhost:5173` through CORS.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| Empty list with an error message | Check that the backend is running and shows `MongoDB connected` |
+| CORS error in the browser console | The backend `cors` origin must be exactly `http://localhost:5173` |
+| No styling | Confirm `@import "tailwindcss";` is in `index.css` and the Tailwind plugin is in `vite.config.ts` |
+
+## Current Status
+
+- [x] Vite + React + TypeScript setup
+- [x] Tailwind CSS styling
+- [x] API layer connected to the backend
+- [x] Add, toggle, and delete todos
+- [ ] Authentication (JWT)
