@@ -240,3 +240,7 @@ The backend allows requests from `http://localhost:5173` through CORS.
 - [x] API layer connected to the backend
 - [x] Add, toggle, and delete todos
 - [ ] Authentication (JWT)
+
+# Authentication
+
+User registers and login with email and password, after login server issues a jwt and stores it in an httpOnly cookie and the browser sends the cookie with each request.
