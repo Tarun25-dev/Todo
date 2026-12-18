@@ -244,3 +244,12 @@ The backend allows requests from `http://localhost:5173` through CORS.
 # Authentication
 
 User registers and login with email and password, after login server issues a jwt and stores it in an httpOnly cookie and the browser sends the cookie with each request.
+
+## Flow
+
+```
+1. Register: POST /api/auth/register → password is hashed with bcrypt and saved.
+2. Login: POST /api/auth/login → password checked, jwt set in a cookie.
+3. Requests: the browser sends the cookie → auth middleware verifies the jwt.
+4. Logout: POST /api/auth/logout → cookie is cleared.
+```
