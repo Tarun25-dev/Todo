@@ -253,3 +253,13 @@ User registers and login with email and password, after login server issues a jw
 3. Requests: the browser sends the cookie → auth middleware verifies the jwt.
 4. Logout: POST /api/auth/logout → cookie is cleared.
 ```
+### Endpoints
+
+Base URL: `/aoi/auth`
+
+|Method|Endpoint|Description|Body|Auth|
+|------|--------|-----------|----|----|
+|POST|`/api/auth/register`|Create an account|`{ "email": "string", "password": "string" }`|No|
+|POST|`/api/auth/login`|Login and set the cookie|`{ "email": "string", "password": "string" }`|No|
+|POST|`/api/auth/logout`|Clear the cookie|-|No|
+|GET|`/api/auth/me`|Check the current session|-|Yes|
