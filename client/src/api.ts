@@ -1,6 +1,51 @@
 import type {Todo} from "./types";
 
 const API_URL = "http://localhost:5000/api/todos";
+const AUTH_URL = "http://localhost:5000/api/auth";
+
+// create a new account
+export async function register(email: string, password: string): Promise<void>{
+    const res = await fetch(`${AUTH_URL}/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ email, password }),
+    });
+    if(!res.ok){
+        const data = await res.json();
+        throw new Error(data.message || "Registration failed");
+    }
+}
+
+// login (the server sets the token cookie)
+export async function login(email: string, password: string): Promise<void>{
+    const res = await fetch(`${AUTH_URL}/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ email, password }),
+    });
+    if(!res.ok){
+        const data = await res.json();
+        throw new Error(data.message || "Login Failed");
+    }
+}
+
+// logout (the server clears the cookie)
+export async function logout(): Promise<void>{
+    await fetch(`${AUTH_URL}/logout`, {
+        method: "POST",
+        credentials: "include",
+    });
+}
+
+// returns true if the cookie is still vaild
+export async function checkSession(): Promise<boolean>{
+    const res = await fetch(`${AUTH_URL}/me`, {
+        credentials: "include"
+    });
+    return res.ok;
+}
 
 // get all todos
 export async function getTodos(): Promise<Todo[]>{
