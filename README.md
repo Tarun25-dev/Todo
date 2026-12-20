@@ -270,3 +270,11 @@ Base URL: `/aoi/auth`
 |-----|----|-----|
 |`email`|String|Required, unique, lowercase, trimmed|
 |`password`|String|Required, stored as a bcrypt hash|
+
+## JWT Details
+
+- Payload: `{ userId }`
+- Signed with `JWT_SECRET`
+- Expries in 1 day
+
+The payload is encoded, not encrypted so it holds no sensitive data.
