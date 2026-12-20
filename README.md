@@ -263,3 +263,10 @@ Base URL: `/aoi/auth`
 |POST|`/api/auth/login`|Login and set the cookie|`{ "email": "string", "password": "string" }`|No|
 |POST|`/api/auth/logout`|Clear the cookie|-|No|
 |GET|`/api/auth/me`|Check the current session|-|Yes|
+
+## User Schema
+
+|Field|Type|Notes|
+|-----|----|-----|
+|`email`|String|Required, unique, lowercase, trimmed|
+|`password`|String|Required, stored as a bcrypt hash|
