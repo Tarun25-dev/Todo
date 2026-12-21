@@ -287,3 +287,7 @@ The payload is encoded, not encrypted so it holds no sensitive data.
 |`sameSite`|`lax`|Blocks the cookie on most cross-site requests|
 |`secure`|`true` in production|Sends the cookie over HTTPS only|
 |`maxAge`|1 day|Matches the token expiry|
+
+### Auth Middleware
+
+`middleware/auth.ts` reads the `token` cookie, verifies it with `JWT_SECRET`, and stores the `userId` for the route. Missing, invalid, or expired tokens return `401`.
