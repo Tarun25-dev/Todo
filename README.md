@@ -278,3 +278,12 @@ Base URL: `/aoi/auth`
 - Expries in 1 day
 
 The payload is encoded, not encrypted so it holds no sensitive data.
+
+## Cookie Settings
+
+|Option|Value|Purpose|
+|------|-----|-------|
+|`httpOnly`|`true`|javaScript in the browser can't read the token|
+|`sameSite`|`lax`|Blocks the cookie on most cross-site requests|
+|`secure`|`true` in production|Sends the cookie over HTTPS only|
+|`maxAge`|1 day|Matches the token expiry|
