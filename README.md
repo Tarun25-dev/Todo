@@ -291,3 +291,49 @@ The payload is encoded, not encrypted so it holds no sensitive data.
 ### Auth Middleware
 
 `middleware/auth.ts` reads the `token` cookie, verifies it with `JWT_SECRET`, and stores the `userId` for the route. Missing, invalid, or expired tokens return `401`.
+
+## Protected Todo Routes
+
+All `/api/todos` routes require a valid cookie. Each todo is linked to its owner through a `user` field and every query filters by thee logged in the user so users can only read, update, or delete their own todos.
+
+### CORS
+
+The server allows only `http://localhost:5173` and sets `credentials: true`, which is required for cookies. The frontend must send requests with `credentials: "include"`.
+
+### Status Codes
+
+| Code | Meaning |
+|------|---------|
+| 201 | Account created |
+| 400 | Invalid input |
+| 401 | Wrong credentials, or missing/invalid/expired token |
+| 409 | Email already registered |
+
+### Testing with Postman
+
+1. Register with `POST /api/auth/register`. In Atlas, the `users` collection shows a hashed password starting with `$2`.
+2. Log in with `POST /api/auth/login`. The response has a `token` cookie marked `HttpOnly`.
+3. Call `GET /api/todos`. It succeeds because Postman sends the cookie.
+4. Call `POST /api/auth/logout`, then `GET /api/todos`. It returns `401`.
+
+### Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| Login works, but the next request returns 401 | Add `credentials: "include"` to the frontend fetch calls and `credentials: true` to the server `cors` config |
+| CORS error about credentials | The `origin` must be the exact frontend address, not `*` |
+| Cookie not saved | Use `localhost` for both frontend and backend, not `127.0.0.1` for one |
+| `JWT_SECRET` undefined error | Add it to `.env` and restart the server (`tsx watch` does not reload on `.env` changes) |
+5. Current status: replace with
+md
+## Current Status
+
+- [x] Express server setup
+- [x] CORS and JSON middleware
+- [x] MongoDB Atlas connection
+- [x] Mongoose models (Todo, User)
+- [x] User registration with bcrypt password hashing
+- [x] Login with JWT in an httpOnly cookie
+- [x] Auth middleware and protected todo routes
+- [x] Todos linked to their owner
+- [x] Tested with Postman
