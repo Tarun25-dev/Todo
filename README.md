@@ -337,3 +337,12 @@ md
 - [x] Auth middleware and protected todo routes
 - [x] Todos linked to their owner
 - [x] Tested with Postman
+
+## What I Learned
+
+- Building a REST API with Express and TypeScript
+- Storing data with Mongoose and MongoDB Atlas
+- Hashing passwords with bcrypt
+- Authenticating users with JWT stored in httpOnly cookies
+- Connecting a React frontend to a protected API with cookies
+
