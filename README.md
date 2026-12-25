@@ -340,15 +340,15 @@ md
 
 ## What I Learned
 
-- Building a REST API with Express and TypeScript
-- Storing data with Mongoose and MongoDB Atlas
-- Hashing passwords with bcrypt
-- Authenticating users with JWT stored in httpOnly cookies
-- Connecting a React frontend to a protected API with cookies
+- Building a REST API with Express and TypeScript.
+- Storing data with Mongoose and MongoDB Atlas.
+- Hashing passwords with bcrypt.
+- Authenticating users with JWT stored in httpOnly cookies.
+- Connecting a React frontend to a protected API with cookies.
 
 ## Future Improvements
 
-- Edit a todo's title from the UI
-- Automatic logout when the token expires
-- Input validation with a library such as Zod
-- Deployment, with the cookie settings changed for HTTPS (`sameSite: "none"`, `secure: true`)
+- Edit a todo's title from the UI.
+- Automatic logout when the token expires.
+- Input validation with a library such as Zod.
+- Deployment, with the cookie settings changed for HTTPS (`sameSite: "none"`, `secure: true`).
